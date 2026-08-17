@@ -1,6 +1,6 @@
 """Stangene: gene identifier harmonization for single-cell transcriptomics."""
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 
 import pandas as pd
 
@@ -15,6 +15,7 @@ from stangene.references import (
 )
 from stangene.report import conflict_report, generate_markdown_report, summary, write_reports
 from stangene.species import resolve_species
+from stangene.infer import infer_species
 from stangene.mito import mito_mask
 from stangene.hb import hb_mask
 from stangene.biotype import CANONICAL_BIOTYPES, normalize_biotype
