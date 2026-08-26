@@ -1,0 +1,50 @@
+Building human...
+2026-06-25 00:17:39,761 [stangene.references] INFO: Downloading https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt
+2026-06-25 00:17:46,251 [stangene.references] INFO: Built human reference: 44997 genes, 105610 lookup entries
+2026-06-25 00:17:46,289 [stangene.references] INFO: Reference build complete for human at /scratch/users/chensj16/projects/stangene/src/stangene/data/refs/human
+  done
+Building mouse...
+2026-06-25 00:17:46,289 [stangene.references] INFO: Downloading https://www.informatics.jax.org/downloads/reports/MRK_List2.rpt
+2026-06-25 00:17:49,422 [stangene.references] INFO: Downloading https://www.informatics.jax.org/downloads/reports/MRK_ENSEMBL.rpt
+2026-06-25 00:17:53,645 [stangene.references] WARNING: MGI-Ensembl mapping columns not found. Expected 'Ensembl Gene ID' and 'MGI Marker Accession ID'. Found: ['MGI:1915733', '1110002O04Rik', 'RIKEN cDNA 1110002O04 gene', '-1.0', '1', 'ENSMUSG00000102531', 'ENSMUST00000268248 ENSMUST00000268252 ENSMUST00000194261 ENSMUST00000268253 ENSMUST00000268247 ENSMUST00000268251 ENSMUST00000268249 ENSMUST00000268250', 'Unnamed: 7', 'lncRNA gene', '35909029', '35920244', '+', 'ncRNA|lncRNA']
+2026-06-25 00:18:40,460 [stangene.references] INFO: MGI filter: kept 100509 gene records out of 656698 markers
+2026-06-25 00:18:40,460 [stangene.references] INFO: Downloading https://www.ensembl.org/biomart/martservice?query=%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%3C%21DOCTYPE%20Query%3E%3CQuery%20virtualSchemaName%3D%22default%22%20formatter%3D%22TSV%22%20header%3D%221%22%3E%3CDataset%20name%3D%22mmusculus_gene_ensembl%22%20interface%3D%22default%22%3E%3CAttribute%20name%3D%22ensembl_gene_id%22/%3E%3CAttribute%20name%3D%22external_gene_name%22/%3E%3CAttribute%20name%3D%22mgi_id%22/%3E%3C/Dataset%3E%3C/Query%3E
+2026-06-25 00:18:49,196 [stangene.references] INFO: BioMart supplementary fill: 77488/100509 gaps filled
+2026-06-25 00:18:56,150 [stangene.references] INFO: Built mouse reference: 100509 genes, 161293 lookup entries
+2026-06-25 00:18:56,400 [stangene.references] INFO: Reference build complete for mouse at /scratch/users/chensj16/projects/stangene/src/stangene/data/refs/mouse
+  done
+Building rat...
+2026-06-25 00:18:56,401 [stangene.references] INFO: Downloading https://download.rgd.mcw.edu/data_release/RAT/GENES_RAT.txt
+2026-06-25 00:19:10,695 [stangene.references] INFO: Built rat reference: 61624 genes, 116350 lookup entries
+2026-06-25 00:19:10,792 [stangene.references] INFO: Reference build complete for rat at /scratch/users/chensj16/projects/stangene/src/stangene/data/refs/rat
+  done
+Building c_elegans...
+2026-06-25 00:19:10,793 [stangene.references] INFO: Downloading https://downloads.wormbase.org/releases/current-production-release/species/c_elegans/PRJNA13758/annotation/c_elegans.PRJNA13758.WS298.geneIDs.txt.gz
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+  File "/scratch/users/chensj16/projects/stangene/src/stangene/references.py", line 84, in build_reference
+    _build_celegans_reference(config, ref_dir)
+  File "/scratch/users/chensj16/projects/stangene/src/stangene/references.py", line 663, in _build_celegans_reference
+    ids_raw = _download_file(ids_url)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/users/chensj16/projects/stangene/src/stangene/references.py", line 54, in _download_file
+    with urllib.request.urlopen(req, timeout=300) as resp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/share/software/user/open/python/3.12.1/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/share/software/user/open/python/3.12.1/lib/python3.12/urllib/request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/share/software/user/open/python/3.12.1/lib/python3.12/urllib/request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/share/software/user/open/python/3.12.1/lib/python3.12/urllib/request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/share/software/user/open/python/3.12.1/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/share/software/user/open/python/3.12.1/lib/python3.12/urllib/request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 403: Forbidden

@@ -47,7 +47,7 @@ _ID_MIN_HITS = 20        # fewer ID-like features than this: not ID evidence
 _ID_DOMINANCE = 0.95     # dominant prefix share required to decide
 _OVERLAP_MIN = 0.4       # winner must cover at least this fraction of symbols
 _OVERLAP_MARGIN = 0.05   # winner-vs-runner-up margin required to decide
-_SYMBOL_CAP = 5000       # symbols sampled (deterministic head) for overlap
+_SYMBOL_CAP = 5000       # symbols sampled (deterministic even stride) for overlap
 
 _PRIMATES = frozenset({"human", "cynomolgus", "rhesus", "marmoset", "mouse_lemur"})
 
@@ -139,7 +139,13 @@ def infer_species(symbols, gene_ids=None) -> dict:
         return {"species": None, "confidence": 0.0, "evidence": evidence}
 
     # Symbol-based evidence below: drop ID-like strings, cap deterministically.
-    syms = [s for s in strs if not _ANY_ID_RE.match(s)][:_SYMBOL_CAP]
+    syms = [s for s in strs if not _ANY_ID_RE.match(s)]
+    if len(syms) > _SYMBOL_CAP:
+        # Even-stride sample, not a head slice: alphabetically sorted var
+        # names put thousands of AC*/AL* clone names at the front, which
+        # would drown the overlap signal (and can hide MT-/HB* genes).
+        step = len(syms) / _SYMBOL_CAP
+        syms = [syms[int(i * step)] for i in range(_SYMBOL_CAP)]
     convention = _naming_convention(syms)
     evidence["naming_convention"] = convention
     evidence["mito_hits"] = {
