@@ -141,7 +141,7 @@ references/<species>/
 | `ensembl_id` | The one Ensembl gene every release gave the name to (a gene of the gene table) |
 | `first_release`, `last_release` | The first and last GENCODE release that used the name |
 
-Built from the gene table and the GENCODE annotation GTFs (human releases 5-50, mouse M1-M39; about 2.8 GB of downloads, which `cache_dir` keeps), and to be rebuilt after `build_reference` of that species:
+Built from the gene table and the GENCODE annotation GTFs (human releases 5-50, mouse M1-M39; about 2.9 GB of downloads, which `cache_dir` keeps), and to be rebuilt after `build_reference` of that species:
 
 ```python
 from stangene.annotation_names import build_annotation_names

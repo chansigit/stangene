@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/chansigit/stangene/actions/workflows/tests.yml"><img src="https://github.com/chansigit/stangene/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
   <a href="https://chansigit.github.io/stangene/"><img src="https://img.shields.io/badge/docs-GitHub%20Pages-blue" alt="Documentation"></a>
-  <a href="https://github.com/chansigit/stangene/blob/master/LICENSE"><img src="https://img.shields.io/github/license/chansigit/stangene" alt="License"></a>
+  <a href="https://github.com/chansigit/stangene/blob/main/LICENSE"><img src="https://img.shields.io/github/license/chansigit/stangene" alt="License"></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.9%2B-blue?logo=python&logoColor=white" alt="Python 3.9+"></a>
   <a href="https://github.com/chansigit/stangene/stargazers"><img src="https://img.shields.io/github/stars/chansigit/stangene?style=social" alt="GitHub stars"></a>
 </p>
@@ -32,6 +32,7 @@ A typical 10x Genomics feature table arrives with inconsistent, version-tagged, 
 | `p53` | Alias, not approved symbol | → `ENSG00000141510` · `TP53` · `alias_symbol` · medium |
 | `1-Mar` | Excel auto-date corruption | → unmapped · flagged in report |
 | `MARCH1` | HGNC-renamed in 2020 | → `ENSG00000145416` · `MARCHF1` · flagged |
+| `RP11-532N4.2` | Clone-based name of an old GENCODE release | → `ENSG00000235535` · `TRDN-AS1` · `annotation_name` · medium |
 | `CD8a` | Wrong capitalisation | → `ENSG00000153563` · `CD8A` · `exact_symbol` · high |
 | `ENSMFAG00000000001` | Non-human Ensembl ID | → matched in cynomolgus reference |
 | `CD3_TotalSeqB` | Antibody capture, not a gene | → labeled `non_gene_feature`, passed through |
@@ -100,7 +101,8 @@ flowchart TD
     style T2 fill:#c8e6c9,stroke:#388E3C
     style T3 fill:#c8e6c9,stroke:#388E3C
     style T4 fill:#fff9c4,stroke:#FBC02D
-    style T5 fill:#ffcdd2,stroke:#D32F2F
+    style T5 fill:#fff9c4,stroke:#FBC02D
+    style T6 fill:#ffcdd2,stroke:#D32F2F
     style Excel fill:#ffcdd2,stroke:#D32F2F
 ```
 
@@ -133,7 +135,10 @@ Once installed, ask Claude to "harmonize genes" or "standardize gene names" and 
 
 ## Quick start
 
-### 1. Build reference data (one-time per species)
+### 1. Reference data (bundled; rebuild only to refresh)
+
+The package ships built references for all 10 species (`src/stangene/data/refs/`), so harmonization works
+right after install and this step can be skipped. To refresh a species from its upstream database:
 
 ```bash
 stangene build-refs --species human       # downloads HGNC (~15 MB)
@@ -163,7 +168,17 @@ for sp in ["cynomolgus", "rhesus", "marmoset", "mouse_lemur"]:
     build_reference(sp)
 ```
 
-References are stored locally (in `references/` during development, or `~/.cache/stangene/references` when pip-installed). Re-run with `--force` to update.
+`build-refs` leaves an existing reference alone; add `--force` to download and rebuild it, or
+`--reference-dir DIR` to build somewhere else (then pass the same `reference_dir` to `run()`).
+
+For human and mouse the bundle also holds the GENCODE gene names that Tier 5 looks up
+(`annotation_names.parquet`). They are built from the gene table and every GENCODE release
+(about 2.9 GB of downloads), so rebuild them after rebuilding the gene table:
+
+```python
+from stangene.annotation_names import build_annotation_names
+build_annotation_names("human", cache_dir="/path/to/gtf/cache")   # also "mouse"
+```
 
 ### 2. Harmonize a dataset
 
@@ -300,6 +315,14 @@ import stangene
 result = stangene.run(path, species, output_dir=None, dataset_name=None, reference_dir=None)
 # Returns: HarmonizationResult
 
+# In-memory AnnData: no files read or written, rows aligned with adata.var_names
+result = stangene.harmonize_anndata(adata, species, reference_dir=None)
+
+# Species
+stangene.resolve_species("hs")                    # -> "human"; ValueError on an unknown code
+info = stangene.infer_species(names, gene_ids=None)
+# {"species": name or None, "confidence": float, "evidence": {...}}; None = undecided, nothing is guessed
+
 # Individual stages
 stangene.build_reference(species, reference_dir=None, force=False)
 ref = stangene.load_reference(species, reference_dir=None)
@@ -319,6 +342,10 @@ merge_result = stangene.merge_features(result, policy="strict")
 # Special gene masks (QC)
 mito = stangene.mito_mask(symbols, species)   # mitochondrial genes
 hb   = stangene.hb_mask(symbols, species)     # hemoglobin genes
+
+# GENCODE gene names for Tier 5 (human, mouse); writes annotation_names.parquet next to the gene table
+from stangene.annotation_names import build_annotation_names
+build_annotation_names(species, reference_dir=None, releases=None, cache_dir=None)
 
 # Biotype normalization
 stangene.CANONICAL_BIOTYPES                   # frozenset of 13 canonical categories
@@ -394,18 +421,21 @@ Every merge is recorded in `merge_result.provenance` with the original rows and 
 
 ### Reference internals
 
-Built references are stored as:
+References are stored as:
 
 ```
-references/<species>/
-  gene_table.parquet       # one row per gene
-  symbol_lookup.parquet    # flattened symbol->gene index
-  build_metadata.json      # source URLs, timestamps, checksums
+src/stangene/data/refs/<species>/
+  gene_table.parquet         # one row per gene
+  build_metadata.json        # source URLs, timestamps, checksums
+  annotation_names.parquet   # human, mouse: GENCODE gene name -> gene (Tier 5)
+  annotation_names.json      # the GENCODE releases read, their checksums, counts
 ```
 
 `gene_table` columns: `ensembl_id`, `symbol`, `alias_symbols`, `prev_symbols`, `gene_type`, `canonical_biotype`, `status`, `source`, `source_id`
 
-`symbol_lookup` columns: `lookup_string`, `lookup_string_upper`, `ensembl_id`, `source_id`, `lookup_type`, `source`
+`annotation_names` columns: `name`, `ensembl_id`, `first_release`, `last_release`. Human: 21,737 names from GENCODE 5-50; mouse: 55,441 from M1-M39.
+
+`symbol_lookup` is not stored: `load_reference()` derives it from `gene_table`. Its columns: `lookup_string`, `lookup_string_upper`, `ensembl_id`, `source_id`, `lookup_type`, `source`
 
 ---
 
@@ -495,7 +525,7 @@ python -m pytest tests/test_pbmc3k.py -v
 python -m pytest tests/ -v
 ```
 
-350 unit tests + integration tests covering: species config (human/mouse/rat/zebrafish/fruit_fly/c_elegans/cynomolgus/rhesus/marmoset/mouse_lemur), feature classification, I/O adapters (h5ad/TSV/CSV/TXT), reference building (HGNC/MGI/RGD/ZFIN/FlyBase/WormBase/Ensembl BioMart), all 6 harmonization tiers (including non-Ensembl FBgn/WBGene IDs), case-insensitive matching, Excel corruption detection, withdrawn gene handling, conservative merge, markdown reporting, empty input handling, canonical biotype normalization (all sources + integration across all 10 species), and end-to-end integration on the 10x pbmc3k dataset.
+350 unit tests + integration tests covering: species config (human/mouse/rat/zebrafish/fruit_fly/c_elegans/cynomolgus/rhesus/marmoset/mouse_lemur), feature classification, I/O adapters (h5ad/TSV/CSV/TXT), reference building (HGNC/MGI/RGD/ZFIN/FlyBase/WormBase/Ensembl BioMart), all 6 harmonization tiers (including the GENCODE annotation names and non-Ensembl FBgn/WBGene IDs), building the annotation-name table, species inference, in-memory AnnData harmonization, case-insensitive matching, Excel corruption detection, withdrawn gene handling, conservative merge, markdown reporting, empty input handling, canonical biotype normalization (all sources + integration across all 10 species), and end-to-end integration on the 10x pbmc3k dataset.
 
 ---
 
@@ -515,14 +545,16 @@ stangene/
 │   ├── classify.py              # classify_features()
 │   ├── io.py                    # load_features(), write_results()
 │   ├── references.py            # build_reference(), load_reference()
+│   ├── annotation_names.py      # build_annotation_names(): GENCODE gene names for Tier 5
+│   ├── infer.py                 # infer_species() — deterministic species inference
 │   ├── harmonize.py             # harmonize(), HarmonizationResult
 │   ├── merge.py                 # merge_features(), MergeResult
 │   ├── report.py                # summary(), conflict_report(), generate_markdown_report(), write_reports()
 │   ├── mito.py                  # mito_mask() — species-aware mitochondrial gene detection
 │   ├── hb.py                    # hb_mask() — species-aware hemoglobin gene detection
 │   ├── biotype.py               # CANONICAL_BIOTYPES, normalize_biotype()
-│   └── _logging.py              # structured logging
-├── references/                  # built by build_reference(), gitignored
+│   ├── _logging.py              # structured logging
+│   └── data/refs/<species>/     # bundled references (gene_table, build_metadata, annotation_names)
 ├── tests/
 │   ├── conftest.py              # shared mock fixtures
 │   ├── test_species.py
@@ -530,6 +562,12 @@ stangene/
 │   ├── test_io.py
 │   ├── test_references.py
 │   ├── test_harmonize.py
+│   ├── test_harmonize_anndata.py
+│   ├── test_annotation_names.py
+│   ├── test_infer_species.py
+│   ├── test_resolve_species.py
+│   ├── test_mito_mask.py
+│   ├── test_hb_mask.py
 │   ├── test_biotype.py
 │   ├── test_merge.py
 │   ├── test_report.py
