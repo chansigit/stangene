@@ -93,6 +93,7 @@ def harmonize(ft: pd.DataFrame, ref: dict) -> HarmonizationResult:
     ensembl_id_set = set(gene_table["ensembl_id"].dropna())
     eid_to_gene, sid_to_gene = _build_gene_info_dicts(gene_table)
     approved_dict, approved_dict_upper, alias_prev_dict, alias_prev_dict_upper = _build_lookup_dicts(symbol_lookup)
+    annotation_names = ref.get("annotation_names") or {}
 
     logger.info("Built lookup dicts: %d ensembl IDs, %d approved symbols, %d alias/prev entries",
                 len(ensembl_id_set), len(approved_dict), len(alias_prev_dict))
@@ -194,7 +195,16 @@ def harmonize(ft: pd.DataFrame, ref: dict) -> HarmonizationResult:
             result.at[idx, "mapping_notes"] = "; ".join(notes)
             continue
 
-        # Tier 5: Unmapped
+        # Tier 5: A name an annotation release gave the gene (the clone-based names of old GENCODE
+        # releases: RP11-532N4.2 -> TRDN-AS1). Exact case; the table holds unambiguous names only.
+        named = annotation_names.get(feature_name)
+        if named and named[0] in eid_to_gene:
+            notes.append(f"GENCODE gene name, releases {named[1]}-{named[2]}")
+            _apply_gene_match(result, idx, eid_to_gene[named[0]], "annotation_name", "medium",
+                              "GENCODE:annotation_name", notes)
+            continue
+
+        # Tier 6: Unmapped
         result.at[idx, "mapping_status"] = "unmapped"
         result.at[idx, "mapping_confidence"] = None
         if notes:

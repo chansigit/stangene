@@ -88,7 +88,7 @@ class TestPbmc3kMappingQuality:
         mt = result.mapping_table
         mapped = mt["mapping_status"].isin([
             "exact_id", "id_no_version", "exact_symbol",
-            "alias_symbol", "previous_symbol",
+            "alias_symbol", "previous_symbol", "annotation_name",
         ])
         mapped_pct = mapped.sum() / len(mt)
         assert mapped_pct > 0.70, f"Only {mapped_pct:.1%} mapped"

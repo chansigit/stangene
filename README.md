@@ -51,13 +51,14 @@ flowchart TD
     NonGene["Non-gene features\n(antibody, CRISPR, spike-in,\npeaks, transcripts)"]
     NonGeneLabel["Labeled non_gene_feature\nand passed through"]
     LoadRef["load_reference()\nHGNC / MGI / RGD"]
-    Harmonize["harmonize()\n5-tier matching cascade"]
+    Harmonize["harmonize()\n6-tier matching cascade"]
 
     T1["Tier 1\nExact ID\n(high)"]
     T2["Tier 2\nID no version\n(high)"]
     T3["Tier 3\nExact symbol\n(high)"]
     T4["Tier 4\nAlias / prev sym\n(medium)"]
-    T5["Tier 5\nUnmapped"]
+    T5["Tier 5\nAnnotation name\n(medium)"]
+    T6["Tier 6\nUnmapped"]
     Excel["Excel date\ndetection"]
 
     Result["HarmonizationResult"]
@@ -76,6 +77,7 @@ flowchart TD
     Harmonize --> T3
     Harmonize --> T4
     Harmonize --> T5
+    Harmonize --> T6
     Harmonize --> Excel
 
     T1 --> Result
@@ -83,6 +85,7 @@ flowchart TD
     T3 --> Result
     T4 --> Result
     T5 --> Result
+    T6 --> Result
     Excel --> Result
 
     Result --> WriteResults
@@ -254,9 +257,12 @@ Gene features are matched in strict priority order. Once a feature is resolved a
 | 2 | Version-stripped Ensembl ID | high | `ENSG00000141510.18` -> `ENSG00000141510` |
 | 3 | Exact approved symbol | high | `TP53` matches HGNC approved symbol |
 | 4 | Alias or previous symbol | medium | `p53` matches via HGNC alias for TP53 |
-| 5 | Unmapped | -- | No confident match; preserved as-is |
+| 5 | Annotation gene name | medium | `RP11-532N4.2` (GENCODE 5-28) -> `TRDN-AS1` |
+| 6 | Unmapped | -- | No confident match; preserved as-is |
 
 **Symbol matching is case-insensitive**: exact case is tried first, then uppercase fallback. This ensures `tp53`, `Tp53`, and `TP53` all resolve correctly.
+
+**Tier 5** reads `annotation_names.parquet` (human and mouse): the gene names of every GENCODE release that stood for one Ensembl gene only, that gene being in the reference, and that the reference does not already know as a symbol, alias or previous symbol. It recovers the clone-based names of old annotations (`RP11-...`, `AC013461.1`). A name that stood for two genes, and a gene without a record in the reference, stay unmapped. The match is on the exact name.
 
 **Additional checks at each tier:**
 - Withdrawn genes matched at Tier 3 are downgraded to `medium` confidence
@@ -272,7 +278,7 @@ Every feature receives these harmonization columns:
 |---|---|
 | `gene_id_harmonized` | Canonical Ensembl gene ID (or source_id fallback, e.g. `RGD:2003`) |
 | `gene_symbol_harmonized` | Official approved symbol |
-| `mapping_status` | `exact_id`, `id_no_version`, `exact_symbol`, `alias_symbol`, `previous_symbol`, `ambiguous`, `unmapped`, or `non_gene_feature` |
+| `mapping_status` | `exact_id`, `id_no_version`, `exact_symbol`, `alias_symbol`, `previous_symbol`, `annotation_name`, `ambiguous`, `unmapped`, or `non_gene_feature` |
 | `mapping_confidence` | `high`, `medium`, `low`, or null |
 | `mapping_source` | Which lookup resolved this feature (e.g., `HGNC:approved_symbol`) |
 | `mapping_notes` | Warnings, candidate lists, version mismatches |
@@ -326,7 +332,7 @@ Convenience function that chains the full pipeline:
 1. `load_features()` -- extract feature metadata from h5ad or TSV
 2. `classify_features()` -- triage gene vs. non-gene features
 3. `load_reference()` -- load pre-built annotation tables (raises `ReferenceNotFoundError` if not built)
-4. `harmonize()` -- run the 5-tier matching cascade
+4. `harmonize()` -- run the 6-tier matching cascade
 5. `write_results()` + `write_reports()` -- write outputs (if `output_dir` provided)
 
 ### `HarmonizationResult`
@@ -365,7 +371,7 @@ merge_result = merge_features(result, policy="strict")
 merge_result = merge_features(result, policy="symbol")
 ```
 
-**Never merges:** Tier 4 (alias/previous symbol), ambiguous, unmapped, or non-gene features.
+**Never merges:** Tier 4 (alias/previous symbol), Tier 5 (annotation name), ambiguous, unmapped, or non-gene features.
 
 Every merge is recorded in `merge_result.provenance` with the original rows and merge reason, making it fully reversible.
 
@@ -489,7 +495,7 @@ python -m pytest tests/test_pbmc3k.py -v
 python -m pytest tests/ -v
 ```
 
-334 unit tests + integration tests covering: species config (human/mouse/rat/zebrafish/fruit_fly/c_elegans/cynomolgus/rhesus/marmoset/mouse_lemur), feature classification, I/O adapters (h5ad/TSV/CSV/TXT), reference building (HGNC/MGI/RGD/ZFIN/FlyBase/WormBase/Ensembl BioMart), all 5 harmonization tiers (including non-Ensembl FBgn/WBGene IDs), case-insensitive matching, Excel corruption detection, withdrawn gene handling, conservative merge, markdown reporting, empty input handling, canonical biotype normalization (all sources + integration across all 10 species), and end-to-end integration on the 10x pbmc3k dataset.
+350 unit tests + integration tests covering: species config (human/mouse/rat/zebrafish/fruit_fly/c_elegans/cynomolgus/rhesus/marmoset/mouse_lemur), feature classification, I/O adapters (h5ad/TSV/CSV/TXT), reference building (HGNC/MGI/RGD/ZFIN/FlyBase/WormBase/Ensembl BioMart), all 6 harmonization tiers (including non-Ensembl FBgn/WBGene IDs), case-insensitive matching, Excel corruption detection, withdrawn gene handling, conservative merge, markdown reporting, empty input handling, canonical biotype normalization (all sources + integration across all 10 species), and end-to-end integration on the 10x pbmc3k dataset.
 
 ---
 

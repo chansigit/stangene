@@ -1,0 +1,209 @@
+{
+  "species": "mouse",
+  "built": "2026-12-03T07:00:14.637979+00:00",
+  "source": "GENCODE",
+  "names_seen": 148914,
+  "names_kept": 55441,
+  "names_left_out": {
+    "already_in_gene_table": 85477,
+    "ambiguous": 1544,
+    "gene_not_in_gene_table": 6452
+  },
+  "releases": {
+    "M1": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M1/gencode.vM1.annotation.gtf.gz",
+      "sha256": "ca85b03480d784b00a05992e4f3783d6501dd109fc08be1927528d7b59774013",
+      "genes": 37310
+    },
+    "M2": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M2/gencode.vM2.annotation.gtf.gz",
+      "sha256": "54f55a02e066bff3f0bfb877e5096e4260e17d0ef2954f59e3628f45a4b65ebc",
+      "genes": 38924
+    },
+    "M3": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M3/gencode.vM3.annotation.gtf.gz",
+      "sha256": "6ee5559d2996be615a6798718132e15d490f291ce2cadd407b54620ff404116c",
+      "genes": 41128
+    },
+    "M4": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M4/gencode.vM4.annotation.gtf.gz",
+      "sha256": "ea653d7d16d517ff4d1ae876698d69083cc099e22fa32ae5b3d36a1e5b7a7819",
+      "genes": 43346
+    },
+    "M5": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M5/gencode.vM5.annotation.gtf.gz",
+      "sha256": "a6462c88fcbc71f24b5c952bf45a19d91cd33c9869aa391027fe71e94c66fe36",
+      "genes": 45232
+    },
+    "M6": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M6/gencode.vM6.annotation.gtf.gz",
+      "sha256": "91543d9a42c10f389e9c67db0928d3955d953a4993f3dcee9a8c75d52184fa48",
+      "genes": 45706
+    },
+    "M7": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M7/gencode.vM7.annotation.gtf.gz",
+      "sha256": "6b9bffaa9cac3e57bd3589cc7475880ffe57635c29ac1b653dd00d967e526c88",
+      "genes": 46517
+    },
+    "M8": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M8/gencode.vM8.annotation.gtf.gz",
+      "sha256": "873b5e349c7deebb031f790c48554dd620bc91db7781f5b1050d6b774f209e6d",
+      "genes": 46983
+    },
+    "M9": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M9/gencode.vM9.annotation.gtf.gz",
+      "sha256": "93406cb8e6835339b0e64d0ad904a6d3e4527333f62a3a24f9a53c16083ca9fa",
+      "genes": 47643
+    },
+    "M10": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M10/gencode.vM10.annotation.gtf.gz",
+      "sha256": "a47ccb2cd2a6648c16a016d36f9091581c57c5c19a889e8bfd47d87617bf634a",
+      "genes": 48440
+    },
+    "M11": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M11/gencode.vM11.annotation.gtf.gz",
+      "sha256": "745a97f681f10939db87f4eeb2460b04307fd34268652fff38414c299d8c8e54",
+      "genes": 48709
+    },
+    "M12": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M12/gencode.vM12.annotation.gtf.gz",
+      "sha256": "9ed86cb594395306b419d1329edb33541dd54504d4310ecbd35fe4b7a70ba128",
+      "genes": 49585
+    },
+    "M13": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M13/gencode.vM13.annotation.gtf.gz",
+      "sha256": "7d52b435e0b6b9e06cadc123ca61e9fd96529faf12702b7ede824b0056892648",
+      "genes": 50600
+    },
+    "M14": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M14/gencode.vM14.annotation.gtf.gz",
+      "sha256": "2aeff29ba24a8ff0b5d203c9ca0826bcaebebefb30175245266f251b0715eba3",
+      "genes": 51826
+    },
+    "M15": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M15/gencode.vM15.annotation.gtf.gz",
+      "sha256": "f4f42f0b3d47ed8e1472ce6f45b1cdbb35bd7fe3a6f889a306531dc1c7ca910d",
+      "genes": 52550
+    },
+    "M16": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M16/gencode.vM16.annotation.gtf.gz",
+      "sha256": "3015be08cc66f66e8f7d111540337cf65962772a089b8a93354b56430129c9cb",
+      "genes": 53379
+    },
+    "M17": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M17/gencode.vM17.annotation.gtf.gz",
+      "sha256": "9a55407f2f193f6c74f202522d1a7bac5c928398dc667f4c51acbe837f81ce3c",
+      "genes": 53715
+    },
+    "M18": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M18/gencode.vM18.annotation.gtf.gz",
+      "sha256": "bb7542435abaf9e776976b96cc9ce52a2e0e5c2954afc969328484f960c96a81",
+      "genes": 54146
+    },
+    "M19": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M19/gencode.vM19.annotation.gtf.gz",
+      "sha256": "020b4ea45ab1d1e68c91012ac01a16e12ed9ebfa77a23b8ccbcb7863ad4d46a1",
+      "genes": 54446
+    },
+    "M20": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M20/gencode.vM20.annotation.gtf.gz",
+      "sha256": "041600b6df2df7ab8125218487753c6f2d227dbe3cd71ed50688364fa8c56586",
+      "genes": 54752
+    },
+    "M21": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M21/gencode.vM21.annotation.gtf.gz",
+      "sha256": "f7676191a38e941c81548f5d5312ba68a853f67d638c0830b0d41a5663830aa4",
+      "genes": 55450
+    },
+    "M22": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M22/gencode.vM22.annotation.gtf.gz",
+      "sha256": "18e5a591f8d7562e6be5ddc8162495ce9bedb84de69ce6307713f251d6948548",
+      "genes": 55487
+    },
+    "M23": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M23/gencode.vM23.annotation.gtf.gz",
+      "sha256": "a484dedf40b633adeac71a0f4c92d29395e83259a7e9def8883d58884fc015ab",
+      "genes": 55335
+    },
+    "M24": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M24/gencode.vM24.annotation.gtf.gz",
+      "sha256": "20abc839a79b81c1e00c82baf28fa043f32b81bb57b7794bc4af60ffede74dde",
+      "genes": 55385
+    },
+    "M25": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M25/gencode.vM25.annotation.gtf.gz",
+      "sha256": "e6c9704cb5832b8a1c71431ecac9ea30057377c72cdc9a12dc5d0405ab066d5a",
+      "genes": 55401
+    },
+    "M26": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M26/gencode.vM26.annotation.gtf.gz",
+      "sha256": "a5eda22acd303ef3ddd27c054bf82ef3554a7d35972c0fdc2a9d62bb2be9bded",
+      "genes": 53647
+    },
+    "M27": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M27/gencode.vM27.annotation.gtf.gz",
+      "sha256": "d2ccf69d88d3dde452bcc98901918ce036a505be7c20b51a20b343bcda8e67f1",
+      "genes": 55359
+    },
+    "M28": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M28/gencode.vM28.annotation.gtf.gz",
+      "sha256": "ac3a1ecbc9c6e4eb332cc37fa98338d15e13185426ceb9c98d11e5f4e0e4341f",
+      "genes": 55357
+    },
+    "M29": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M29/gencode.vM29.annotation.gtf.gz",
+      "sha256": "0bbdfa347e828c16e7c7cbd71d0930471f8f07012cb13293159c1b2fb4d0994c",
+      "genes": 55357
+    },
+    "M30": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M30/gencode.vM30.annotation.gtf.gz",
+      "sha256": "a55f57db722d982c62c7694567d03b7b2f60ca74f808301723d7b99af33c649b",
+      "genes": 56691
+    },
+    "M31": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M31/gencode.vM31.annotation.gtf.gz",
+      "sha256": "b7e8ac5febc8b5eef79ff77f5cf48bdb1e1c8cf654fac3693f10a76887451042",
+      "genes": 56923
+    },
+    "M32": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M32/gencode.vM32.annotation.gtf.gz",
+      "sha256": "fdbc73e8aae36a29d6a8dabfa54d0bda7371e37cba07522d54c13fde29aba27a",
+      "genes": 56953
+    },
+    "M33": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M33/gencode.vM33.annotation.gtf.gz",
+      "sha256": "6b0218f0c587591053a099797f049db5f6fcfa1a3cff6dae912db3e045c0fd90",
+      "genes": 56884
+    },
+    "M34": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M34/gencode.vM34.annotation.gtf.gz",
+      "sha256": "71164111cd59eaad0383678438bda4063266ff5bc139811d5a3e8ff318f6f926",
+      "genes": 57126
+    },
+    "M35": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M35/gencode.vM35.annotation.gtf.gz",
+      "sha256": "37d08d77a6c4178d7d3d6849e36bcd7176e60ad4b35f562b37db25a253721697",
+      "genes": 57132
+    },
+    "M36": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M36/gencode.vM36.annotation.gtf.gz",
+      "sha256": "9bf166bf85bec4324159e959f143c744354a1559e2a9532a64aabfda20872d1e",
+      "genes": 78239
+    },
+    "M37": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M37/gencode.vM37.annotation.gtf.gz",
+      "sha256": "0274f06793edc8686b9ee715c9052aac0c87e09722af7b17863d149490ceb203",
+      "genes": 78258
+    },
+    "M38": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M38/gencode.vM38.annotation.gtf.gz",
+      "sha256": "031c95dd717202595dd33bd6a7192d89c441ad3ef94271b08643c1de0ca83976",
+      "genes": 78275
+    },
+    "M39": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M39/gencode.vM39.annotation.gtf.gz",
+      "sha256": "ef1e939e7cd622fcf9de20049ad42ee54c1adf2bfecfa20b45bf37cdc81c52c8",
+      "genes": 78289
+    }
+  }
+}

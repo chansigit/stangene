@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "stangene"
-version = "0.5.1"
+version = "0.6.0"
 description = "Gene identifier harmonization for single-cell transcriptomics"
 readme = "README.md"
 license = {text = "MIT"}

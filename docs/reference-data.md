@@ -103,7 +103,9 @@ Built references are stored as parquet files:
 references/<species>/
 ├── gene_table.parquet       # one row per gene
 ├── symbol_lookup.parquet    # flattened symbol → gene index
-└── build_metadata.json      # source URLs, timestamps, checksums
+├── build_metadata.json      # source URLs, timestamps, checksums
+├── annotation_names.parquet # human, mouse: GENCODE gene name → gene (Tier 5)
+└── annotation_names.json    # the GENCODE releases read, their checksums, counts
 ```
 
 ### gene_table columns
@@ -130,6 +132,23 @@ references/<species>/
 | `source_id` | Target authority ID (always present) |
 | `lookup_type` | `approved_symbol`, `alias_symbol`, or `prev_symbol` |
 | `source` | Reference authority |
+
+### annotation_names columns
+
+| Column | Description |
+|---|---|
+| `name` | A gene name of a GENCODE release that the gene table does not know |
+| `ensembl_id` | The one Ensembl gene every release gave the name to (a gene of the gene table) |
+| `first_release`, `last_release` | The first and last GENCODE release that used the name |
+
+Built from the gene table and the GENCODE annotation GTFs (human releases 5-50, mouse M1-M39; about 2.8 GB of downloads, which `cache_dir` keeps), and to be rebuilt after `build_reference` of that species:
+
+```python
+from stangene.annotation_names import build_annotation_names
+build_annotation_names("human", cache_dir="/path/to/gtf/cache")
+```
+
+`annotation_names.json` counts the names left out: already a symbol, alias or previous symbol of the gene table; given to more than one gene; given to a gene the gene table does not hold. Without the file Tier 5 maps nothing.
 
 ### build_metadata.json
 

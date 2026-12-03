@@ -80,7 +80,7 @@ conflicts = pd.read_csv("results/conflicts.tsv", sep="\t")
 ```
 
 Report to the user:
-- How many features were mapped at each tier (exact_id, id_no_version, exact_symbol, alias_symbol, previous_symbol)
+- How many features were mapped at each tier (exact_id, id_no_version, exact_symbol, alias_symbol, previous_symbol, annotation_name)
 - How many are ambiguous or unmapped
 - Any notable conflicts (many-to-one mappings, Excel-corrupted names)
 - If there are unmapped/ambiguous features, offer to show the conflict table

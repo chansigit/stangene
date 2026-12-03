@@ -20,7 +20,7 @@ Input Dataset (.h5ad / .tsv / .csv)
    load_reference()          Load species-specific annotation tables
         |
         v
-   harmonize()               5-tier matching cascade
+   harmonize()               6-tier matching cascade
         |
         v
    HarmonizationResult       Mapping table + conflicts + stats
@@ -85,7 +85,20 @@ If the alias maps to exactly one gene, it's used. If multiple genes share the al
 - **Confidence:** medium
 - **Example:** `p53` is an alias for TP53; `RNF53` is a previous name for BRCA1
 
-### Tier 5: Unmapped
+### Tier 5: Annotation gene name
+
+Old GENCODE releases name thousands of genes by clone (`RP11-532N4.2`, `AC013461.1`). HGNC and MGI list none of these as an alias or a previous symbol, though many of those genes have an approved symbol today. For human and mouse the reference carries `annotation_names.parquet`: every gene name of every GENCODE release that
+
+- stood for one Ensembl gene only, in every release that used it,
+- whose gene has a record in the reference,
+- and that the reference does not already know as a symbol, alias or previous symbol.
+
+A feature name found there (exact case) maps to that gene: `mapping_status = annotation_name`, `mapping_source = GENCODE:annotation_name`, and `mapping_notes` gives the releases that used the name. A name that stood for two genes is not in the table and stays unmapped; so does the name of a gene that has no record in the reference.
+
+- **Confidence:** medium
+- **Example:** `RP11-532N4.2` (GENCODE 5-28) → ENSG00000235535 → TRDN-AS1; mouse `RP24-377C24.5` → Snorc
+
+### Tier 6: Unmapped
 
 If no match is found at any tier, the feature is marked `unmapped`. It is preserved in the output for manual review.
 

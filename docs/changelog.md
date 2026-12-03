@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.6.0 (2026-12-02)
+
+### Features
+
+- New tier before "unmapped": `annotation_name` (confidence `medium`, source `GENCODE:annotation_name`). A source annotated with an old GENCODE release names thousands of genes by clone (`RP11-532N4.2`, `AC013461.1`, mouse `RP23-8J15.4`); HGNC and MGI list none of these as an alias or a previous symbol, though many of those genes have an approved symbol today (`TRDN-AS1`, `MAP3K20`, `Gm28437`).
+- New module `annotation_names.py`: `build_annotation_names(species)` reads the gene lines of every GENCODE release (human 5-50, mouse M1-M39) and writes `annotation_names.parquet` + `annotation_names.json` next to the gene table, which it does not touch. A name is kept when every release that uses it gives it to one Ensembl gene, that gene is in the gene table, and the gene table does not already know the name.
+- Bundled tables: human 21,737 names (of 154,992 seen: 49,093 already in the gene table, 11,648 given to more than one gene, 72,514 of genes the gene table does not hold); mouse 55,441 names (of 148,914: 85,477, 1,544 and 6,452).
+- No change to the gene tables, to the other tiers, or to any species without the table. A feature that mapped before maps as before; only features that were `unmapped` can become `annotation_name`.
+
 ## v0.4.0 (2026-06-24)
 
 ### Features

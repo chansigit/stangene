@@ -29,6 +29,7 @@ api/species
 api/mito
 api/hb
 api/biotype
+api/annotation_names
 ```
 
 ```{toctree}

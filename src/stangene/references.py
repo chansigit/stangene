@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 import pandas as pd
 
 from stangene._logging import get_logger
+from stangene.annotation_names import load_annotation_names
 from stangene.biotype import normalize_biotype
 from stangene.species import get_species_config
 
@@ -121,7 +122,8 @@ def load_reference(
         symbol_lookup = _build_symbol_lookup(gene_table, source=source)
 
     logger.info("Loaded %s reference: %d genes, %d lookup entries", species, len(gene_table), len(symbol_lookup))
-    return {"gene_table": gene_table, "symbol_lookup": symbol_lookup, "metadata": metadata}
+    return {"gene_table": gene_table, "symbol_lookup": symbol_lookup, "metadata": metadata,
+            "annotation_names": load_annotation_names(ref_dir)}
 
 
 def _save_reference(ref_dir, gene_table, symbol_lookup, metadata):

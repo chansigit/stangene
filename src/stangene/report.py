@@ -152,7 +152,8 @@ def generate_markdown_report(
     gene = s["gene_features"]
     non_gene = s["non_gene_features"]
     mapped = sum(v for k, v in s["status_counts"].items()
-                 if k in ("exact_id", "id_no_version", "exact_symbol", "alias_symbol", "previous_symbol"))
+                 if k in ("exact_id", "id_no_version", "exact_symbol", "alias_symbol", "previous_symbol",
+                          "annotation_name"))
     mapped_pct = f"{mapped / total * 100:.1f}" if total > 0 else "0.0"
 
     _add("| Metric | Count | % |")
@@ -177,6 +178,7 @@ def generate_markdown_report(
         ("exact_symbol", "Tier 3: Exact approved symbol", "high"),
         ("alias_symbol", "Tier 4a: Alias symbol", "medium"),
         ("previous_symbol", "Tier 4b: Previous symbol", "medium"),
+        ("annotation_name", "Tier 5: Annotation gene name", "medium"),
         ("ambiguous", "Ambiguous (multiple candidates)", "low"),
         ("unmapped", "Unmapped", "-"),
         ("non_gene_feature", "Non-gene feature (skipped)", "-"),

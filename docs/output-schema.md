@@ -33,7 +33,8 @@ The harmonization table (`harmonization_table.tsv`) contains one row per origina
 | `alias_symbol` | 4 | Matched via an alias (alternative) name |
 | `previous_symbol` | 4 | Matched via a previous (old) name |
 | `ambiguous` | - | Multiple candidate genes; not resolved |
-| `unmapped` | 5 | No confident match found |
+| `annotation_name` | 5 | Matched via a gene name of a GENCODE release (human, mouse) |
+| `unmapped` | 6 | No confident match found |
 | `non_gene_feature` | - | Not a gene; excluded from matching |
 
 ## Confidence levels
@@ -41,7 +42,7 @@ The harmonization table (`harmonization_table.tsv`) contains one row per origina
 | Level | When assigned |
 |---|---|
 | `high` | Tier 1, 2, or 3 match (exact ID or approved symbol) |
-| `medium` | Tier 4 match (alias/previous symbol), or Tier 3 match to a withdrawn gene |
+| `medium` | Tier 4 match (alias/previous symbol), Tier 5 match (annotation gene name), or Tier 3 match to a withdrawn gene |
 | `low` | Ambiguous — multiple candidates found |
 | null | Unmapped or non-gene feature |
 

@@ -51,6 +51,7 @@ merge_result = merge_features(result, policy="symbol")
 ### What never gets merged
 
 - Tier 4 matches (`alias_symbol`, `previous_symbol`)
+- Tier 5 matches (`annotation_name`)
 - `ambiguous` features
 - `unmapped` features
 - `non_gene_feature` entries
