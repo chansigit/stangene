@@ -9,6 +9,22 @@
 - Bundled tables: human 21,737 names (of 154,992 seen: 49,093 already in the gene table, 11,648 given to more than one gene, 72,514 of genes the gene table does not hold); mouse 55,441 names (of 148,914: 85,477, 1,544 and 6,452).
 - No change to the gene tables, to the other tiers, or to any species without the table. A feature that mapped before maps as before; only features that were `unmapped` can become `annotation_name`.
 
+## v0.5.1 (2026-09-04)
+
+### Fixes
+
+- `infer_species()` samples the feature names evenly across the list instead of taking the head of it. On an alphabetically sorted dataset the head was thousands of `AC*`/`AL*` clone names, which drowned the real symbols (human overlap 0.02 on human data); the even sample also helps the mito/hb hit detection (2026-08-25).
+
+### Packaging
+
+- PyPI metadata (`readme`, project URLs); `stangene.__version__` aligned with the package version.
+
+## v0.5.0 (2026-08-17)
+
+### Features
+
+- `infer_species(symbols, gene_ids=None)`: deterministic, offline species inference. Three rules in order: stable-ID prefix voting (at least 95% dominance decides; mixed prefixes are reported as a conflict, not guessed), idiosyncratic mitochondrial naming (FlyBase `mt:`, C. elegans `nduo-*`), then the overlap of the symbols with the bundled references within the naming-convention group (a margin of at least 5 percentage points decides; a primate tie defaults to human at reduced confidence, with a note). Returns `species`, `confidence` and `evidence`; `species=None` means insufficient or conflicting evidence.
+
 ## v0.4.0 (2026-06-24)
 
 ### Features
