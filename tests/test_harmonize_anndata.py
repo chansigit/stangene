@@ -2,6 +2,7 @@
 
 import anndata
 import numpy as np
+import pandas as pd
 
 from stangene import harmonize_anndata
 
@@ -43,3 +44,12 @@ def test_does_not_mutate_adata():
     before = list(a.var_names)
     harmonize_anndata(a, "human")
     assert list(a.var_names) == before  # var_names untouched
+
+
+def test_categorical_feature_types():
+    # anndata writes text columns of var as categorical, so CellRanger's feature_types arrives that way
+    # (MSK pooled samples, 2026-12-04); the new labels must not be refused as new categories.
+    a = _adata(["TP53", "CD3_TotalSeqB"])
+    a.var["feature_types"] = pd.Categorical(["Gene Expression", "Antibody Capture"])
+    mt = harmonize_anndata(a, "human").mapping_table
+    assert list(mt["original_feature_type"]) == ["gene", "antibody_capture"]

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixes
+
+- `harmonize_anndata()` no longer fails on an AnnData whose `var["feature_types"]` is categorical, as anndata writes CellRanger's column to h5ad: `classify_features()` set `gene` (and the other internal labels) into that column and pandas refused them as new categories (`TypeError: Cannot setitem on a Categorical with a new category`). The column is now plain text before the labels are set (2026-12-04, the MSK pooled samples).
+
 ## v0.6.0 (2026-12-02)
 
 ### Features

@@ -33,6 +33,9 @@ def classify_features(ft: pd.DataFrame) -> pd.DataFrame:
     # Ensure columns exist
     if "original_feature_type" not in result.columns:
         result["original_feature_type"] = None
+    # A feature_types column read from an h5ad is often categorical (anndata writes text that way), and a
+    # categorical column refuses the labels set below as new categories.
+    result["original_feature_type"] = result["original_feature_type"].astype(object)
     if "mapping_status" not in result.columns:
         result["mapping_status"] = None
     if "mapping_notes" not in result.columns:
