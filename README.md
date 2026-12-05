@@ -113,6 +113,9 @@ flowchart TD
 ### Python package
 
 ```bash
+pip install stangene
+
+# The latest commit:
 pip install git+https://github.com/chansigit/stangene.git
 
 # Or from source with dev dependencies:
